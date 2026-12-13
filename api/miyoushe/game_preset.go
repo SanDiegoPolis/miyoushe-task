@@ -49,6 +49,12 @@ var AllGames = json.MustUnmarshalTo[[]*Game](`
     "name": "绝区零",
     "en_name": "zzz",
     "op_name": "nap"
+  },
+  {
+    "id": 10,
+    "name": "星布谷地",
+    "en_name": "planet",
+    "op_name": "hyg"
   }
 ]
 `)

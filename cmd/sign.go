@@ -25,7 +25,10 @@ var (
 		c.Use = "game <account phone>"
 		c.Short = "Miyoushe game award"
 		c.RunE = func(cmd *cobra.Command, args []string) error {
-			_, err := job.SignGame(xGetAccount(args))
+			records, err := job.SignGame(xGetAccount(args))
+			if len(records) > 0 {
+				cmd.Println(records.Success())
+			}
 			return err
 		}
 	})
