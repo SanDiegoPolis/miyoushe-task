@@ -19,6 +19,8 @@ jobs:
       - uses: actions/setup-go@v5
         with:
           go-version: stable
+      - name: Test token exchange and cookie handling
+        run: go test ./... -run '^(TestPassportDS|TestPassportTokenExchange|TestCTokenCookies|TestRefreshCTokenFallback)$'
       - uses: goreleaser/goreleaser-action@v6
         with:
           args: build --clean --snapshot

@@ -94,6 +94,8 @@ miyoushe-task sign forum <account phone>
 
 星布谷地的游戏 ID 是 `10`，可加入账户的 `sign_game_ids`。空列表会处理程序支持的所有已绑定角色。
 
+同时具备 `v2_` 格式的 `stoken` 和 `mid` 时，程序通过 Passport V2 刷新 CookieToken，并在请求里发送 V2 Cookie 字段。其他账号沿用旧换票路径。
+
 刷新接口返回 `-464` 时，程序会沿用该账号已保存的 `ctoken`。本地缺少凭据时会提示重新登录。
 
 同一账号按原顺序处理所有角色，之后只补跑因暂时性请求错误而失败的角色一次。补跑会先查询今日签到状态。

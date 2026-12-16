@@ -43,12 +43,21 @@ func R(vs ...any) *resty.Request {
 	return r
 }
 
-func Exec[T any](r *resty.Request, method, url string, ds ...int) (t T, _ error) {
+func Exec[T any](r *resty.Request, method, url string, ds ...int) (T, error) {
 	if len(ds) == 0 || ds[0] <= 1 {
 		r.SetHeader("DS", DS1())
 	} else if ds[0] == 2 {
 		r.SetHeader("DS", DS2(r))
 	}
+	return exec[T](r, method, url)
+}
+
+// ExecWithDS sends a request using the signature required by its service.
+func ExecWithDS[T any](r *resty.Request, method, url, ds string) (T, error) {
+	return exec[T](r.SetHeader("DS", ds), method, url)
+}
+
+func exec[T any](r *resty.Request, method, url string) (t T, _ error) {
 	res, err := resty.ParseResp[*BaseResp[any], *BaseResp[T]](
 		r.SetError(&BaseResp[any]{}).SetResult(&BaseResp[T]{}).Execute(method, url),
 	)
