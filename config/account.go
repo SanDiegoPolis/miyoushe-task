@@ -43,7 +43,10 @@ func UpdateAccount(phone string, cb func(account Account) Account) {
 		if _c.Accounts[i].Phone == phone {
 			c := _c.Accounts[i]
 			nc := cb(c)
-			slog.Info("update account %s, diff: %s", phone, strings.Join(pretty.Diff(c, nc), ", "))
+			logged := nc
+			c.GToken, c.CToken, c.SToken, c.Mid = "", "", "", ""
+			logged.GToken, logged.CToken, logged.SToken, logged.Mid = "", "", "", ""
+			slog.Info("update account %s, diff: %s", phone, strings.Join(pretty.Diff(c, logged), ", "))
 			_c.Accounts[i] = nc
 			return
 		}

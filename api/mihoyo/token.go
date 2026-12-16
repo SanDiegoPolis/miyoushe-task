@@ -3,6 +3,7 @@ package mihoyo
 import (
 	"fmt"
 	"strconv"
+	"strings"
 
 	"github.com/starudream/go-lib/core/v2/gh"
 
@@ -41,9 +42,12 @@ type GetCTokenBySTokenData struct {
 	CookieToken string `json:"cookie_token"`
 }
 
-// GetCTokenBySToken get cookie token by stoken v2
+// GetCTokenBySToken exchanges the account's session token for a cookie token.
 // https://github.com/UIGF-org/mihoyo-api-collect/blob/3a9116ea538941cfead749572df1f364cb9f9c8d/hoyolab/user/token.md#%E9%80%9A%E8%BF%87stoken%E8%8E%B7%E5%8F%96cookie-token
 func GetCTokenBySToken(account config.Account) (*GetCTokenBySTokenData, error) {
+	if strings.HasPrefix(account.SToken, "v2_") && account.Mid != "" {
+		return exchangePassportCToken(account)
+	}
 	req := common.R(account.Device).SetCookies(common.SToken(account))
 	return common.Exec[*GetCTokenBySTokenData](req, "GET", AddrTakumi+"/auth/api/getCookieAccountInfoBySToken")
 }
