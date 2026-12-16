@@ -3,13 +3,14 @@ package common
 const (
 	// https://github.com/UIGF-org/mihoyo-api-collect/blob/3a9116ea538941cfead749572df1f364cb9f9c8d/other/id.md#%E6%B8%B8%E6%88%8Fid
 
-	GameIdBH3 = "1" // 崩坏3
-	GameIdYS  = "2" // 原神
-	GameIdBH2 = "3" // 崩坏学园2
-	GameIdWD  = "4" // 未定事件簿
-	GameIdDBY = "5" // 大别野
-	GameIdSR  = "6" // 崩坏：星穹铁道
-	GameIdZZZ = "8" // 绝区零
+	GameIdBH3 = "1"  // 崩坏3
+	GameIdYS  = "2"  // 原神
+	GameIdBH2 = "3"  // 崩坏学园2
+	GameIdWD  = "4"  // 未定事件簿
+	GameIdDBY = "5"  // 大别野
+	GameIdSR  = "6"  // 崩坏：星穹铁道
+	GameIdZZZ = "8"  // 绝区零
+	GameIdHYG = "10" // 星布谷地
 
 	GameNameBH3 = "bh3"
 	GameNameYS  = "hk4e"
@@ -18,6 +19,7 @@ const (
 	GameNameDBY = "plat"
 	GameNameSR  = "hkrpg"
 	GameNameZZZ = "nap"
+	GameNameHYG = "hyg"
 
 	// https://github.com/UIGF-org/mihoyo-api-collect/blob/3a9116ea538941cfead749572df1f364cb9f9c8d/other/id.md#%E6%B8%B8%E6%88%8F%E6%A0%87%E8%AF%86%E7%AC%A6
 
@@ -27,6 +29,7 @@ const (
 	GameBizWDCN  = GameNameWD + "_" + cn
 	GameBizSRCN  = GameNameSR + "_" + cn
 	GameBizZZZCN = GameNameZZZ + "_" + cn
+	GameBizHYGCN = GameNameHYG + "_" + cn
 
 	cn = "cn"
 

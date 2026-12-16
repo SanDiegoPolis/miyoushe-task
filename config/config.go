@@ -5,6 +5,7 @@ import (
 	"os"
 	"path/filepath"
 	"sync"
+	"time"
 
 	"github.com/starudream/go-lib/core/v2/codec/yaml"
 	"github.com/starudream/go-lib/core/v2/config"
@@ -29,8 +30,9 @@ func (c Config) FirstAccount() Account {
 }
 
 type Cron struct {
-	Spec    string `json:"spec"    yaml:"spec"`
-	Startup bool   `json:"startup" yaml:"startup"`
+	Spec        string        `json:"spec"         yaml:"spec"`
+	Startup     bool          `json:"startup"      yaml:"startup"`
+	RandomDelay time.Duration `json:"random_delay" yaml:"random_delay"`
 }
 
 var (

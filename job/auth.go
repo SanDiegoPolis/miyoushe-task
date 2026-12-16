@@ -3,6 +3,9 @@ package job
 import (
 	"fmt"
 
+	"github.com/starudream/go-lib/core/v2/slog"
+
+	"github.com/starudream/miyoushe-task/api/common"
 	"github.com/starudream/miyoushe-task/api/mihoyo"
 	"github.com/starudream/miyoushe-task/api/miyoushe"
 	"github.com/starudream/miyoushe-task/config"
@@ -39,6 +42,13 @@ func RefreshSToken(account config.Account) (config.Account, error) {
 func RefreshCToken(account config.Account) (config.Account, error) {
 	res, err := mihoyo.GetCTokenBySToken(account)
 	if err != nil {
+		if common.IsRetCode(err, -464) {
+			if account.CToken == "" {
+				return account, fmt.Errorf("get ctoken error: %w; 本地没有 CToken，请重新登录米游社获取凭据", err)
+			}
+			slog.Warn("get ctoken returned -464; continue with the stored ctoken")
+			return account, nil
+		}
 		return account, fmt.Errorf("get ctoken error: %w", err)
 	}
 	account.CToken = res.CookieToken

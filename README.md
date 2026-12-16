@@ -28,8 +28,9 @@ accounts:
     sign_game_ids: [ "游戏签到的游戏 id 列表，为空时签到所有游戏角色" ]
 
 cron:
-  spec: "签到奖励执行时间，默认 5 4 8 * * * 即每天 08:04:05"
-  startup: "是否启动时执行一次，默认 false"
+  spec: "CRON_TZ=Asia/Shanghai 0 1 0 * * *"
+  startup: false
+  random_delay: "9m"
 
 # 打码平台配置
 rrocr:
@@ -91,11 +92,19 @@ miyoushe-task sign forum <account phone>
 
 ### SignGame `米游社游戏签到`
 
+星布谷地的游戏 ID 是 `10`，可加入账户的 `sign_game_ids`。空列表会处理程序支持的所有已绑定角色。
+
+刷新接口返回 `-464` 时，程序会沿用该账号已保存的 `ctoken`。本地缺少凭据时会提示重新登录。
+
+同一账号按原顺序处理所有角色，之后只补跑因暂时性请求错误而失败的角色一次。补跑会先查询今日签到状态。
+
 ```shell
 miyoushe-task sign game <account phone>
 ```
 
 ### Cron
+
+运行包中的配置每天在北京时间 00:01:00 触发，然后随机等待 0 秒至不足 9 分钟。启动时仅等待下一次调度。`random_delay` 省略时沿用固定时间调度。
 
 ```shell
 miyoushe-task cron

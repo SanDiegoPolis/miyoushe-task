@@ -1,6 +1,7 @@
 package miyoushe
 
 import (
+	"errors"
 	"strconv"
 	"strings"
 	"time"
@@ -131,6 +132,12 @@ func ListSignGameAward(gameName, actId, region, uid string, account config.Accou
 		data, err := common.Exec[*ListSignGameAwardData](req, "GET", signGameAddr(gameName)+"/event/luna/award", 2)
 		if err != nil {
 			return nil, err
+		}
+		if data == nil {
+			return list, errors.New("奖励接口未返回数据")
+		}
+		if len(data.List) == 0 {
+			return list, nil
 		}
 		list = append(list, data.List...)
 		if page == 1 && total == -1 {

@@ -24,11 +24,25 @@ type HomeOfficial struct {
 }
 
 func (h *Home) GetSignActId() string {
+	if h == nil {
+		return ""
+	}
 	for _, nav := range h.Navigator {
-		if strings.Contains(nav.Name, "签到") {
-			u, err := url.Parse(nav.AppPath)
-			if err == nil {
-				return u.Query().Get("act_id")
+		if nav == nil || !strings.Contains(nav.Name, "签到") {
+			continue
+		}
+		u, err := url.Parse(nav.AppPath)
+		if err != nil {
+			continue
+		}
+		if id := u.Query().Get("act_id"); id != "" {
+			return id
+		}
+		// 星布谷地的签到入口使用前端路由参数。
+		if _, query, ok := strings.Cut(u.EscapedFragment(), "?"); ok {
+			params, _ := url.ParseQuery(query)
+			if id := params.Get("act_id"); id != "" {
+				return id
 			}
 		}
 	}
